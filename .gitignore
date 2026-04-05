@@ -1,0 +1,89 @@
+# kettle-score .gitignore
+# started this file at like 11pm and it's already gotten out of hand
+# last major cleanup: feb something 2026, before the Raleigh regional
+
+# --- build garbage ---
+dist/
+build/
+out/
+.next/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+
+# node hell
+node_modules/
+.npm/
+.yarn/
+yarn-error.log
+package-lock.json
+# TODO: ask Brendan if we should actually be committing package-lock or not
+# he keeps changing his mind on this, CR-2291
+
+# --- env / secrets ---
+.env
+.env.local
+.env.*.local
+.env.production
+# DO NOT commit the production env, we learned this the hard way
+# (looking at you, Memphis incident, March 14 2025)
+secrets.json
+config.local.json
+
+# --- judge credentials ---
+# these exports contain PII and KCBS cert numbers, cannot go in git
+judge_credentials/
+judge_exports/
+*.judge.csv
+*.judge.json
+cred_dump_*.zip
+# Fatima said to make sure this catches the backup exports too
+cred_backup/
+judge_backup_*.tar.gz
+
+# --- protest PDFs / staging ---
+# the protest workflow generates a LOT of temp files, none of which belong here
+protests/staging/
+protest_pdfs/
+protest_draft_*.pdf
+# ugh, the renderer also dumps these sometimes idk why
+/tmp/protest_render/
+protest_queue_export/
+*.protest.tmp
+
+# --- scoring exports ---
+score_exports/
+raw_scores_*.csv
+# не трогай, Dmitri knows why these are excluded
+tabulation_work/
+*.tabulation.lock
+
+# --- IDE / editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# 불필요한 파일들 전부 무시
+.project
+.classpath
+
+# --- logs ---
+logs/
+*.log
+npm-debug.log*
+
+# --- test artifacts ---
+coverage/
+.nyc_output/
+*.lcov
+
+# --- misc stuff I keep generating by accident ---
+scratch/
+notes_*.txt
+TODO_local.md
+dump_*.json
